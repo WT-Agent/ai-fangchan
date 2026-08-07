@@ -2,10 +2,10 @@
   <section class="nomads-showcase-section">
     <div class="showcase-header">
       <div class="header-left">
-        <h2 class="showcase-title">实战案例与置业规划模板库 (Nomads Showcase)</h2>
-        <p class="showcase-subtitle">精选高频购房买卖与租房风控场景，点击“一键套用”快速生成专业诊断</p>
+        <h2 class="showcase-title">实战案例与模板库 (Nomads Showcase)</h2>
+        <p class="showcase-subtitle">精选高频实战场景，点击“一键套用”快速生成高质量结果</p>
       </div>
-      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个房产实战模板</span>
+      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个实战模板</span>
     </div>
 
     <div class="showcase-grid">
@@ -41,95 +41,119 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+const props = defineProps<{
+  appTitle?: string;
+  isImage?: boolean;
+}>();
+
+const emit = defineEmits<{
+  (e: 'apply-template', payload: { prompt: string; style?: string }): void;
+}>();
+
 export interface ShowcaseItem {
   id: string;
   tag: string;
   title: string;
   prompt: string;
-  realEstateType?: string;
-  cityTier?: string;
-  budget?: string;
+  style?: string;
   usageCount: string;
 }
 
-const emit = defineEmits<{
-  (e: 'apply-template', payload: {
-    prompt: string;
-    realEstateType?: string;
-    cityTier?: string;
-    budget?: string;
-  }): void;
-}>();
-
-const showcaseItems = computed<ShowcaseItem[]>(() => [
-  {
-    id: 'fangchan-1',
-    tag: '首套刚需',
-    title: '一线城市首套刚需盘地段与采光评估',
-    prompt: '预算450万在上海嘉定新城看中一套89平小三房，距地铁1公里，主要担心通勤时间与二手房流动性，评估地段与贷款安全。',
-    realEstateType: '首套刚需购房与地段评估',
-    cityTier: '一线核心城市',
-    budget: '300-600万',
-    usageCount: '35.8k'
-  },
-  {
-    id: 'fangchan-2',
-    tag: '二手议价',
-    title: '二手房业主砍价 10 万话术与策略',
-    prompt: '在杭州看上一套挂牌价280万的二手房，房屋装修陈旧且满二不唯一，业主急需资金回笼，设计3轮攻心砍价谈判话术。',
-    realEstateType: '二手房买卖议价与砍价策略',
-    cityTier: '强二线省会',
-    budget: '100-300万',
-    usageCount: '41.2k'
-  },
-  {
-    id: 'fangchan-3',
-    tag: '学区保值',
-    title: '双学区老破小升值潜力与风险剖析',
-    prompt: '拟花费700万购买北京核心区45平老破小学区房，纯粹为孩子上学挂户口，分析未来5年学区政策变化与二手房资产贬值风险。',
-    realEstateType: '改善型住房换房与资产配置',
-    cityTier: '一线核心城市',
-    budget: '600万以上',
-    usageCount: '28.9k'
-  },
-  {
-    id: 'fangchan-4',
-    tag: '租房避坑',
-    title: '租房押金退还维权与合同风险审核',
-    prompt: '租期届满退房时房东以墙面微小划痕和自然磨损为由拒退2000元押金，提供依据合同法的正式催告函与维权诉讼谈判话术。',
-    realEstateType: '租房避坑与合同风险审核',
-    cityTier: '强二线省会',
-    budget: '100万以内',
-    usageCount: '32.4k'
-  },
-  {
-    id: 'fangchan-5',
-    tag: '改善换房',
-    title: '三代同堂改善型换房与杠杆规划',
-    prompt: '现有套二卖出可得200万首付，拟在南京置换一套450万的130平四房，如何规划公积金与商业贷款比例并确保家庭现金流。',
-    realEstateType: '改善型住房换房与资产配置',
-    cityTier: '强二线省会',
-    budget: '300-600万',
-    usageCount: '27.6k'
-  },
-  {
-    id: 'fangchan-6',
-    tag: '资产避坑',
-    title: '商用SOHO公寓与民用住宅对比陷阱',
-    prompt: '三线城市置业顾问推荐单价仅住宅一半的商住40年产权公寓，评估高水电费、落户限制、转让高税费等暗坑。',
-    realEstateType: '首套刚需购房与地段评估',
-    cityTier: '三四线城市',
-    budget: '100万以内',
-    usageCount: '23.1k'
+// 模拟实战案例数据库（支持根据文本/图像类及应用主题切换）
+const showcaseItems = computed<ShowcaseItem[]>(() => {
+  if (props.isImage) {
+    return [
+      {
+        id: 'img-1',
+        tag: '写真肖像',
+        title: '商务精英形象照',
+        prompt: '高端写字楼背景，身穿深蓝色西装，眼神自信专注，赛博朋克光影效果',
+        style: '<photography>',
+        usageCount: '18.5k'
+      },
+      {
+        id: 'img-2',
+        tag: '概念插画',
+        title: '未来科幻城市海报',
+        prompt: '霓虹灯光的赛博朋克立体城市，飞行汽车，高品质概念插画，8k分辨率',
+        style: '<illustration>',
+        usageCount: '24.1k'
+      },
+      {
+        id: 'img-3',
+        tag: '二次元动漫',
+        title: '日系国潮动漫角色',
+        prompt: '穿着现代汉服的国风少年，手持纸伞，水彩漫感，唯美光感与柔光滤镜',
+        style: '<anime>',
+        usageCount: '15.9k'
+      },
+      {
+        id: 'img-4',
+        tag: '水彩艺术',
+        title: '治愈系自然风景画',
+        prompt: '晨雾中的森林湖泊，阳光穿透树林，水彩渐变质感，温馨治愈风格',
+        style: '<watercolor>',
+        usageCount: '12.3k'
+      }
+    ];
+  } else {
+    return [
+      {
+        id: 'text-1',
+        tag: '职场总结',
+        title: '周报 OKR 成果提炼',
+        prompt: '本周完成了核心模块优化与线上异常排查，请帮我梳理为具备量化指标的 OKR 汇报文案',
+        style: '专业干练，结果导向',
+        usageCount: '32.8k'
+      },
+      {
+        id: 'text-2',
+        tag: '高情商沟通',
+        title: '拒绝不合理加班话术',
+        prompt: '领导在周末突然布置非紧急任务，如何高情商、委婉且有理有据地推迟到工作日处理？',
+        style: '高情商，委婉，有情调',
+        usageCount: '28.4k'
+      },
+      {
+        id: 'text-3',
+        tag: '短视频文案',
+        title: '知识干货吸睛开头',
+        prompt: '准备制作一条关于高效学习法的短视频，设计 3 个能在前 3 秒留住用户的爆款口播开头',
+        style: '专业干练，结果导向',
+        usageCount: '45.1k'
+      },
+      {
+        id: 'text-4',
+        tag: '商务公文',
+        title: '跨部门协同申请函',
+        prompt: '因项目上线需要研发部门配合联调，撰写一份正式、严谨且明确时间节点的协同申请书',
+        style: '专业干练，结果导向',
+        usageCount: '19.7k'
+      },
+      {
+        id: 'text-5',
+        tag: '小红书种草',
+        title: '实战干货笔记排版',
+        prompt: '分享 5 个提升日常工作效率的文字工具，语言亲切，搭配吸引人的标题与 Emoji 排版',
+        style: '高情商，委婉，有情调',
+        usageCount: '36.2k'
+      },
+      {
+        id: 'text-6',
+        tag: '学术润色',
+        title: '论文摘要与结论重构',
+        prompt: '将以下粗糙的研究结论重写为学术规范、逻辑严密且无语法语病的论文摘要总结',
+        style: '专业干练，结果导向',
+        usageCount: '22.0k'
+      }
+    ];
   }
-]);
+});
 
 function applyTemplate(item: ShowcaseItem) {
   emit('apply-template', {
     prompt: item.prompt,
-    realEstateType: item.realEstateType,
-    cityTier: item.cityTier,
-    budget: item.budget
+    style: item.style
   });
 }
 </script>
